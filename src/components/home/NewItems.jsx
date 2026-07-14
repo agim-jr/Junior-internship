@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import AOS from "aos";
 
 const NewItems = () => {
 
@@ -42,8 +43,13 @@ const NewItems = () => {
 
 
   useEffect(() => {
-    setTimeout(() => {
-      const apiData = [
+  AOS.init({
+    duration: 800,
+    once: true,
+  });
+
+  setTimeout(() => {
+    const apiData = [
         {
           id: 1,
           authorId: 83937449,
@@ -226,7 +232,7 @@ const NewItems = () => {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <div className="text-center">
+            <div className="text-center" data-aos="fade-down">
               <h2>New Items</h2>
               <div className="small-border bg-color-2"></div>
             </div>
@@ -296,7 +302,11 @@ const NewItems = () => {
             ) : (
               <Slider {...settings}>
                 {items.map((item) => (
-                  <div key={item.id}>
+                  <div
+  key={item.id}
+  data-aos="fade-up"
+  data-aos-delay={items.indexOf(item) * 100}
+>
                     <div className="nft__item">
                       {/* Author Profile Picture */}
                       <div className="author_list_pp">

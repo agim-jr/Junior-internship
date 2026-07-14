@@ -318,17 +318,14 @@ const ExploreItems = () => {
       )}
       {displayCount < sortedNFTs.length && (
         <div className="col-md-12 text-center">
-          <Link
-            to=""
-            id="loadmore"
-            className="btn-main lead"
-            onClick={(e) => {
-              e.preventDefault();
-              handleLoadMore();
-            }}
-          >
-            Load more
-          </Link>
+          <button
+  id="loadmore"
+  className="btn-main lead"
+  onClick={handleLoadMore}
+  type="button"
+>
+  Load more
+</button>
         </div>
       )}
     </>

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
-import { Link } from "react-router-dom";
-import AuthorImage from "../images/author_thumbnail.jpg";
+
 
 const Author = () => {
   const [authorData, setAuthorData] = useState(null);
@@ -19,7 +18,7 @@ const Author = () => {
 
         await new Promise(resolve => setTimeout(resolve, 1000));
 
-        
+
         const data = {
   "id": 6,
   "authorName": "Lori Hart",
@@ -236,24 +235,20 @@ const Author = () => {
                         </div>
                       </div>
                     </div>
-                    <div className="profile_follow de-flex">
-                      <div className="de-flex-col">
-                        <div className="profile_follower">{followerCount} followers</div>
-                        <Link
-                          to="#"
-                          className="btn-main"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleFollowToggle();
-                          }}
-                          style={{
-                            backgroundColor: isFollowing ? "#6c757d" : "",
-                          }}
-                        >
-                          {isFollowing ? "Unfollow" : "Follow"}
-                        </Link>
-                      </div>
-                    </div>
+                   <div className="profile_follow de-flex">
+  <div className="de-flex-col">
+    <div className="profile_follower">{followerCount} followers</div>
+    <button
+      className="btn-main"
+      onClick={handleFollowToggle}
+      style={{
+        backgroundColor: isFollowing ? "#6c757d" : "",
+      }}
+    >
+      {isFollowing ? "Unfollow" : "Follow"}
+    </button>
+  </div>
+</div>
                   </div>
                 ) : (
                   <div>No author data available</div>

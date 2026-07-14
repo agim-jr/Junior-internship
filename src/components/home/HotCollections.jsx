@@ -128,13 +128,13 @@ const HotCollections = () => {
       <div className="container">
         <div className="row">
           <div className="col-lg-12">
-            <div className="text-center">
+            <div className="text-center" data-aos="fade-up">
               <h2>Hot Collections</h2>
               <div className="small-border bg-color-2"></div>
             </div>
           </div>
 
-          <div className="col-lg-12">
+          <div className="col-lg-12" data-aos="fade-up" data-aos-delay="200">
             <style>{`
               .slick-prev, .slick-next {
                 background: #8364e2 !important;
@@ -183,9 +183,14 @@ const HotCollections = () => {
               </div>
             ) : (
               <Slider {...settings}>
-                {collections.map((collection) => (
+                {collections.map((collection, index) => (
                   <div key={collection.id}>
-                    <div className="nft_coll" style={{margin: '0 10px'}}>
+                    <div
+                      className="nft_coll"
+                      style={{margin: '0 10px'}}
+                      data-aos="zoom-in"
+                      data-aos-delay={index * 100}
+                    >
                       <div className="nft_wrap">
                         <Link to="/item-details">
                           <img src={collection.nftImage} className="lazy img-fluid" alt={collection.title} />
