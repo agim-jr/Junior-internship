@@ -16,10 +16,10 @@ const Author = () => {
       try {
         setIsLoading(true);
 
-        // Simulate API delay
+
         await new Promise(resolve => setTimeout(resolve, 1000));
 
-        // PASTE YOUR API DATA HERE
+        
         const data = {
   "id": 6,
   "authorName": "Lori Hart",
@@ -99,7 +99,7 @@ const Author = () => {
         setAuthorData(data);
         setFollowerCount(data.followers);
 
-        // Check if user is following this author from localStorage
+
         const savedFollowStatus = localStorage.getItem(`follow_${data.authorId}`);
         if (savedFollowStatus) {
           setIsFollowing(JSON.parse(savedFollowStatus));
@@ -121,10 +121,10 @@ const Author = () => {
     const newFollowStatus = !isFollowing;
     setIsFollowing(newFollowStatus);
 
-    // Update follower count
+
     setFollowerCount(prev => newFollowStatus ? prev + 1 : prev - 1);
 
-    // Save to localStorage
+
     localStorage.setItem(`follow_${authorData.authorId}`, JSON.stringify(newFollowStatus));
   };
 
