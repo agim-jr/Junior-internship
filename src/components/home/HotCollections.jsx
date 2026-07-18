@@ -15,50 +15,63 @@ const HotCollections = () => {
         {
           id: 1,
           title: "Abstraction",
-          authorImage: "https://nft-place.web.app/static/media/author-1.04ee784f53cbe427d362.jpg",
-          nftImage: "https://nft-place.web.app/static/media/coll-1.b8f9d867e8ed59ee7fa7.jpg",
-          code: 192
+          authorId: 83937449,
+          authorImage:
+            "https://nft-place.web.app/static/media/author-1.04ee784f53cbe427d362.jpg",
+          nftImage:
+            "https://nft-place.web.app/static/media/coll-1.b8f9d867e8ed59ee7fa7.jpg",
+          code: 192,
         },
         {
           id: 2,
           title: "Patternlicious",
+          authorId: 55757699,
           authorImage: "https://i.pravatar.cc/150?img=2",
-          nftImage: "https://nft-place.web.app/static/media/coll-2.f50ac8b33595d70f28f6.jpg",
-          code: 661
+          nftImage:
+            "https://nft-place.web.app/static/media/coll-2.f50ac8b33595d70f28f6.jpg",
+          code: 661,
         },
         {
           id: 3,
           title: "Skecthify",
+          authorId: 31906377,
           authorImage: "https://i.pravatar.cc/150?img=3",
-          nftImage: "https://nft-place.web.app/static/media/coll-3.5cf44b8fe602daac453e.jpg",
-          code: 164
+          nftImage:
+            "https://nft-place.web.app/static/media/coll-3.5cf44b8fe602daac453e.jpg",
+          code: 164,
         },
         {
           id: 4,
           title: "Cartoonism",
+          authorId: 72378156,
           authorImage: "https://i.pravatar.cc/150?img=4",
-          nftImage: "https://nft-place.web.app/static/media/coll-4.ce394fcfef6b2f9a21fe.jpg",
-          code: 112
+          nftImage:
+            "https://nft-place.web.app/static/media/coll-4.ce394fcfef6b2f9a21fe.jpg",
+          code: 112,
         },
         {
           id: 5,
           title: "Virtuland",
+          authorId: 18556210,
           authorImage: "https://i.pravatar.cc/150?img=5",
-          nftImage: "https://nft-place.web.app/static/media/coll-5.8cda59d9f6c8d1570e02.jpg",
-          code: 68
+          nftImage:
+            "https://nft-place.web.app/static/media/coll-5.8cda59d9f6c8d1570e02.jpg",
+          code: 68,
         },
         {
           id: 6,
           title: "Papercut",
+          authorId: 73855012,
           authorImage: "https://i.pravatar.cc/150?img=6",
-          nftImage: "https://nft-place.web.app/static/media/coll-6.05fd27315e8e537c9193.jpg",
-          code: 316
-        }
+          nftImage:
+            "https://nft-place.web.app/static/media/coll-6.05fd27315e8e537c9193.jpg",
+          code: 316,
+        },
       ];
 
       setCollections(apiData);
       setLoading(false);
-    }, 2000); // 2 second delay to see skeleton
+    }, 2000);
   }, []);
 
   const settings = {
@@ -73,51 +86,68 @@ const HotCollections = () => {
         breakpoint: 1024,
         settings: {
           slidesToShow: 3,
-        }
+        },
       },
       {
         breakpoint: 768,
         settings: {
           slidesToShow: 2,
-        }
+        },
       },
       {
         breakpoint: 480,
         settings: {
           slidesToShow: 1,
-        }
-      }
-    ]
+        },
+      },
+    ],
   };
 
   // Skeleton component
   const SkeletonCard = () => (
-    <div className="nft_coll" style={{margin: '0 10px'}}>
-      <div className="skeleton skeleton-image" style={{
-        width: '100%',
-        height: '200px',
-        borderRadius: '10px',
-        marginBottom: '15px'
-      }}></div>
-      <div style={{display: 'flex', alignItems: 'center', marginBottom: '10px'}}>
-        <div className="skeleton skeleton-circle" style={{
-          width: '50px',
-          height: '50px',
-          borderRadius: '50%',
-          marginRight: '10px'
-        }}></div>
-        <div style={{flex: 1}}>
-          <div className="skeleton skeleton-text" style={{
-            width: '60%',
-            height: '20px',
-            borderRadius: '4px',
-            marginBottom: '8px'
-          }}></div>
-          <div className="skeleton skeleton-text" style={{
-            width: '40%',
-            height: '15px',
-            borderRadius: '4px'
-          }}></div>
+    <div>
+      <div className="nft_coll" style={{ margin: "0 10px" }}>
+        <div
+          className="skeleton skeleton-image"
+          style={{
+            width: "100%",
+            height: "200px",
+            borderRadius: "10px",
+            marginBottom: "15px",
+          }}
+        ></div>
+        <div
+          style={{ display: "flex", alignItems: "center", marginBottom: "10px" }}
+        >
+          <div
+            className="skeleton skeleton-circle"
+            style={{
+              width: "50px",
+              height: "50px",
+              borderRadius: "50%",
+              marginRight: "10px",
+              flexShrink: 0,
+            }}
+          ></div>
+          <div style={{ flex: 1 }}>
+            <div
+              className="skeleton skeleton-text"
+              style={{
+                width: "60%",
+                height: "20px",
+                borderRadius: "4px",
+                marginBottom: "8px",
+              }}
+            ></div>
+            <div
+              className="skeleton skeleton-text"
+              style={{
+                width: "40%",
+                height: "15px",
+                borderRadius: "4px",
+              }}
+            ></div>
+          </div>
         </div>
       </div>
     </div>
@@ -157,6 +187,14 @@ const HotCollections = () => {
                 right: -50px !important;
               }
 
+              .slick-slide > div {
+                margin: 0 10px;
+              }
+
+              .slick-list {
+                margin: 0 -10px;
+              }
+
               /* Skeleton Loading Styles */
               .skeleton {
                 background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
@@ -174,45 +212,46 @@ const HotCollections = () => {
               }
             `}</style>
 
-            {loading ? (
-              <div style={{display: 'flex', gap: '20px'}}>
-                <SkeletonCard />
-                <SkeletonCard />
-                <SkeletonCard />
-                <SkeletonCard />
-              </div>
-            ) : (
-              <Slider {...settings}>
-                {collections.map((collection, index) => (
-                  <div key={collection.id}>
-                    <div
-                      className="nft_coll"
-                      style={{margin: '0 10px'}}
-                      data-aos="zoom-in"
-                      data-aos-delay={index * 100}
-                    >
-                      <div className="nft_wrap">
-                        <Link to="/item-details">
-                          <img src={collection.nftImage} className="lazy img-fluid" alt={collection.title} />
-                        </Link>
-                      </div>
-                      <div className="nft_coll_pp">
-                        <Link to="/author">
-                          <img className="lazy pp-coll" src={collection.authorImage} alt={collection.title} />
-                        </Link>
-                        <i className="fa fa-check"></i>
-                      </div>
-                      <div className="nft_coll_info">
-                        <Link to="/explore">
-                          <h4>{collection.title}</h4>
-                        </Link>
-                        <span>ERC-{collection.code}</span>
+            <Slider {...settings}>
+              {loading
+                ? [1, 2, 3, 4].map((index) => <SkeletonCard key={index} />)
+                : collections.map((collection, index) => (
+                    <div key={collection.id}>
+                      <div
+                        className="nft_coll"
+                        style={{ margin: "0 10px" }}
+                        data-aos="zoom-in"
+                        data-aos-delay={index * 100}
+                      >
+                        <div className="nft_wrap">
+                          <Link to="/item-details">
+                            <img
+                              src={collection.nftImage}
+                              className="lazy img-fluid"
+                              alt={collection.title}
+                            />
+                          </Link>
+                        </div>
+                        <div className="nft_coll_pp">
+                          <Link to={`/author/${collection.authorId}`}>
+                            <img
+                              className="lazy pp-coll"
+                              src={collection.authorImage}
+                              alt={collection.title}
+                            />
+                          </Link>
+                          <i className="fa fa-check"></i>
+                        </div>
+                        <div className="nft_coll_info">
+                          <Link to="/explore">
+                            <h4>{collection.title}</h4>
+                          </Link>
+                          <span>ERC-{collection.code}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </Slider>
-            )}
+                  ))}
+            </Slider>
           </div>
         </div>
       </div>

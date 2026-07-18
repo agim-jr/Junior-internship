@@ -6,7 +6,6 @@ const TopSellers = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulate API call
     setTimeout(() => {
       const apiData = [
         {
@@ -100,7 +99,6 @@ const TopSellers = () => {
     }, 2000);
   }, []);
 
-  // Skeleton Component
   const SkeletonCard = () => (
     <li>
       <div className="author_list_pp">
@@ -188,20 +186,21 @@ const TopSellers = () => {
   data-aos="fade-up"
   data-aos-duration="600"
 >
-                    <div className="author_list_pp">
-                      <Link to="/author">
-                        <img
-                          className="lazy pp-author"
-                          src={seller.authorImage}
-                          alt={seller.authorName}
-                        />
-                        <i className="fa fa-check"></i>
-                      </Link>
-                    </div>
-                    <div className="author_list_info">
-                      <Link to="/author">{seller.authorName}</Link>
-                      <span>{seller.price} ETH</span>
-                    </div>
+
+<div className="author_list_pp">
+  <Link to={`/author/${seller.authorId}`}> {/* <--- Now it passes the ID */}
+    <img
+      className="lazy pp-author"
+      src={seller.authorImage}
+      alt={seller.authorName}
+    />
+    <i className="fa fa-check"></i>
+  </Link>
+</div>
+<div className="author_list_info">
+  <Link to={`/author/${seller.authorId}`}>{seller.authorName}</Link> {/* <--- Now it passes the ID */}
+  <span>{seller.price} ETH</span>
+</div>
                   </li>
                 ))
               )}

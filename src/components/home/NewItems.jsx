@@ -7,10 +7,8 @@ import "slick-carousel/slick/slick-theme.css";
 import AOS from "aos";
 
 const NewItems = () => {
-
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
-
 
   const settings = {
     dots: false,
@@ -41,15 +39,14 @@ const NewItems = () => {
     ]
   };
 
-
   useEffect(() => {
-  AOS.init({
-    duration: 800,
-    once: true,
-  });
+    AOS.init({
+      duration: 800,
+      once: true,
+    });
 
-  setTimeout(() => {
-    const apiData = [
+    setTimeout(() => {
+      const apiData = [
         {
           id: 1,
           authorId: 83937449,
@@ -144,7 +141,6 @@ const NewItems = () => {
     }, 2000);
   }, []);
 
-
   const CountdownTimer = ({ expiryDate }) => {
     const [timeLeft, setTimeLeft] = useState("");
 
@@ -176,10 +172,9 @@ const NewItems = () => {
     return <div className="de_countdown">{timeLeft}</div>;
   };
 
-
   const SkeletonCard = () => (
     <div style={{ margin: '0 10px' }}>
-      <div className="nft__item">
+      <div className="nft__item" style={{ height: '400px' }}>
         <div className="skeleton skeleton-circle" style={{
           width: '50px',
           height: '50px',
@@ -226,7 +221,6 @@ const NewItems = () => {
     </div>
   );
 
-
   return (
     <section id="section-items" className="no-bottom">
       <div className="container">
@@ -239,23 +233,15 @@ const NewItems = () => {
           </div>
 
           <style>{`
-            /* Skeleton Loading Animation */
             .skeleton {
               background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
               background-size: 200% 100%;
               animation: loading 1.5s infinite;
             }
-
             @keyframes loading {
-              0% {
-                background-position: 200% 0;
-              }
-              100% {
-                background-position: -200% 0;
-              }
+              0% { background-position: 200% 0; }
+              100% { background-position: -200% 0; }
             }
-
-            /* Carousel Arrow Styles */
             .slick-prev, .slick-next {
               background: #8364e2 !important;
               border-radius: 50%;
@@ -263,109 +249,61 @@ const NewItems = () => {
               height: 40px !important;
               z-index: 1;
             }
-
-            .slick-prev:hover, .slick-next:hover {
-              background: #6c4fd6 !important;
-            }
-
-            .slick-prev:before, .slick-next:before {
-              font-size: 30px;
-              color: white !important;
-            }
-
-            .slick-prev {
-              left: -50px !important;
-            }
-
-            .slick-next {
-              right: -50px !important;
-            }
-
-            /* Fix carousel spacing */
-            .slick-slide > div {
-              margin: 0 10px;
-            }
-
-            .slick-list {
-              margin: 0 -10px;
-            }
+            .slick-prev:hover, .slick-next:hover { background: #6c4fd6 !important; }
+            .slick-prev:before, .slick-next:before { font-size: 30px; color: white !important; }
+            .slick-prev { left: -50px !important; }
+            .slick-next { right: -50px !important; }
+            .slick-slide > div { margin: 0 10px; }
+            .slick-list { margin: 0 -10px; }
           `}</style>
 
           <div className="col-lg-12">
-            {loading ? (
-              <div style={{ display: 'flex', gap: '20px' }}>
-                <SkeletonCard />
-                <SkeletonCard />
-                <SkeletonCard />
-                <SkeletonCard />
-              </div>
-            ) : (
-              <Slider {...settings}>
-                {items.map((item) => (
-                  <div
-  key={item.id}
-  data-aos="fade-up"
-  data-aos-delay={items.indexOf(item) * 100}
->
-                    <div className="nft__item">
-                      {/* Author Profile Picture */}
-                      <div className="author_list_pp">
-                        <Link
-                          to="/author"
-                          data-bs-toggle="tooltip"
-                          data-bs-placement="top"
-                          title={`Creator: ${item.authorId}`}
-                        >
-                          <img className="lazy" src={item.authorImage} alt="" />
-                          <i className="fa fa-check"></i>
-                        </Link>
-                      </div>
-
-                      <CountdownTimer expiryDate={item.expiryDate} />
-
-                      <div className="nft__item_wrap">
-                        <div className="nft__item_extra">
-                          <div className="nft__item_buttons">
-                            <button>Buy Now</button>
-                            <div className="nft__item_share">
-                              <h4>Share</h4>
-                              <a href="" target="_blank" rel="noreferrer">
-                                <i className="fa fa-facebook fa-lg"></i>
-                              </a>
-                              <a href="" target="_blank" rel="noreferrer">
-                                <i className="fa fa-twitter fa-lg"></i>
-                              </a>
-                              <a href="">
-                                <i className="fa fa-envelope fa-lg"></i>
-                              </a>
-                            </div>
-                          </div>
+             <Slider {...settings}>
+                {loading
+                  ? [...Array(4)].map((_, i) => <SkeletonCard key={i} />)
+                  : items.map((item) => (
+                    <div
+                      key={item.id}
+                      data-aos="fade-up"
+                    >
+                      <div className="nft__item">
+                        <div className="author_list_pp">
+                          <Link
+                            to={`/author/${item.authorId}`}
+                            title={`Creator: ${item.authorId}`}
+                          >
+                            <img className="lazy" src={item.authorImage} alt="" />
+                            <i className="fa fa-check"></i>
+                          </Link>
                         </div>
 
-                        <Link to="/item-details">
-                          <img
-                            src={item.nftImage}
-                            className="lazy nft__item_preview"
-                            alt={item.title}
-                          />
-                        </Link>
-                      </div>
+                        <CountdownTimer expiryDate={item.expiryDate} />
 
-                      <div className="nft__item_info">
-                        <Link to="/item-details">
-                          <h4>{item.title}</h4>
-                        </Link>
-                        <div className="nft__item_price">{item.price} ETH</div>
-                        <div className="nft__item_like">
-                          <i className="fa fa-heart"></i>
-                          <span>{item.likes}</span>
+                        <div className="nft__item_wrap">
+                          <Link to="/item-details">
+                            <img
+                              src={item.nftImage}
+                              className="lazy nft__item_preview"
+                              alt={item.title}
+                            />
+                          </Link>
+                        </div>
+
+                        <div className="nft__item_info">
+                          <Link to="/item-details">
+                            <h4>{item.title}</h4>
+                          </Link>
+                          <div className="nft__item_price">{item.price} ETH</div>
+                          <div className="nft__item_like">
+                            <i className="fa fa-heart"></i>
+                            <span>{item.likes}</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-              </Slider>
-            )}
+                  ))
+                }
+             </Slider>
           </div>
         </div>
       </div>

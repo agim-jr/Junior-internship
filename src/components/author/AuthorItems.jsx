@@ -1,7 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const AuthorItems = ({ authorData, isLoading }) => {
+// 1. Updated the props to include 'authorId'
+const AuthorItems = ({ authorData, isLoading, authorId }) => {
 
   const SkeletonCard = () => (
     <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -89,16 +90,17 @@ const AuthorItems = ({ authorData, isLoading }) => {
         <div className="row">
           {authorData.nftCollection.map((nft) => (
             <div
-  className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
-  key={nft.id}
-  data-aos="fade-in"
-  data-aos-delay={authorData.nftCollection.indexOf(nft) * 100}
-  data-aos-duration="600"
-  data-aos-once="true"
->
+              className="col-lg-3 col-md-6 col-sm-6 col-xs-12"
+              key={nft.id}
+              data-aos="fade-in"
+              data-aos-delay={authorData.nftCollection.indexOf(nft) * 100}
+              data-aos-duration="600"
+              data-aos-once="true"
+            >
               <div className="nft__item">
                 <div className="author_list_pp">
-                  <Link to={`/author/${authorData.authorId}`}>
+                  {/* 2. Updated the Link to use the 'authorId' prop */}
+                  <Link to={`/author/${authorId}`}>
                     <img
                       className="lazy"
                       src={authorData.authorImage}
@@ -111,31 +113,31 @@ const AuthorItems = ({ authorData, isLoading }) => {
                   <div className="nft__item_extra">
                     <div className="nft__item_buttons">
                       <button>Buy Now</button>
-<div className="nft__item_share">
-  <h4>Share</h4>
-  <a
-    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.origin + '/item-details/' + nft.nftId)}`}
-    target="_blank"
-    rel="noreferrer"
-    aria-label="Share on Facebook"
-  >
-    <i className="fa fa-facebook fa-lg"></i>
-  </a>
-  <a
-    href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.origin + '/item-details/' + nft.nftId)}&text=Check out ${encodeURIComponent(nft.title)}`}
-    target="_blank"
-    rel="noreferrer"
-    aria-label="Share on Twitter"
-  >
-    <i className="fa fa-twitter fa-lg"></i>
-  </a>
-  <a
-    href={`mailto:?subject=${encodeURIComponent('Check out ' + nft.title)}&body=${encodeURIComponent('Take a look at this NFT: ' + window.location.origin + '/item-details/' + nft.nftId)}`}
-    aria-label="Share via Email"
-  >
-    <i className="fa fa-envelope fa-lg"></i>
-  </a>
-</div>
+                      <div className="nft__item_share">
+                        <h4>Share</h4>
+                        <a
+                          href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.origin + '/item-details/' + nft.nftId)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Share on Facebook"
+                        >
+                          <i className="fa fa-facebook fa-lg"></i>
+                        </a>
+                        <a
+                          href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.origin + '/item-details/' + nft.nftId)}&text=Check out ${encodeURIComponent(nft.title)}`}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Share on Twitter"
+                        >
+                          <i className="fa fa-twitter fa-lg"></i>
+                        </a>
+                        <a
+                          href={`mailto:?subject=${encodeURIComponent('Check out ' + nft.title)}&body=${encodeURIComponent('Take a look at this NFT: ' + window.location.origin + '/item-details/' + nft.nftId)}`}
+                          aria-label="Share via Email"
+                        >
+                          <i className="fa fa-envelope fa-lg"></i>
+                        </a>
+                      </div>
                     </div>
                   </div>
                   <Link to={`/item-details/${nft.nftId}`}>
