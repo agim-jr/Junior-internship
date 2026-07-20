@@ -1,77 +1,24 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import Slider from "react-slick";
+import axios from "axios";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const HotCollections = () => {
-  const [collections, setCollections] = useState([]);
+  const [newItems, setNewItems] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    // Simulate API call with delay
-    setTimeout(() => {
-      const apiData = [
-        {
-          id: 1,
-          title: "Abstraction",
-          authorId: 83937449,
-          authorImage:
-            "https://nft-place.web.app/static/media/author-1.04ee784f53cbe427d362.jpg",
-          nftImage:
-            "https://nft-place.web.app/static/media/coll-1.b8f9d867e8ed59ee7fa7.jpg",
-          code: 192,
-        },
-        {
-          id: 2,
-          title: "Patternlicious",
-          authorId: 55757699,
-          authorImage: "https://i.pravatar.cc/150?img=2",
-          nftImage:
-            "https://nft-place.web.app/static/media/coll-2.f50ac8b33595d70f28f6.jpg",
-          code: 661,
-        },
-        {
-          id: 3,
-          title: "Skecthify",
-          authorId: 31906377,
-          authorImage: "https://i.pravatar.cc/150?img=3",
-          nftImage:
-            "https://nft-place.web.app/static/media/coll-3.5cf44b8fe602daac453e.jpg",
-          code: 164,
-        },
-        {
-          id: 4,
-          title: "Cartoonism",
-          authorId: 72378156,
-          authorImage: "https://i.pravatar.cc/150?img=4",
-          nftImage:
-            "https://nft-place.web.app/static/media/coll-4.ce394fcfef6b2f9a21fe.jpg",
-          code: 112,
-        },
-        {
-          id: 5,
-          title: "Virtuland",
-          authorId: 18556210,
-          authorImage: "https://i.pravatar.cc/150?img=5",
-          nftImage:
-            "https://nft-place.web.app/static/media/coll-5.8cda59d9f6c8d1570e02.jpg",
-          code: 68,
-        },
-        {
-          id: 6,
-          title: "Papercut",
-          authorId: 73855012,
-          authorImage: "https://i.pravatar.cc/150?img=6",
-          nftImage:
-            "https://nft-place.web.app/static/media/coll-6.05fd27315e8e537c9193.jpg",
-          code: 316,
-        },
-      ];
+  async function fetchNewItems() {
+    const { data } = await axios.get(
+      "https://us-central1-nft-cloud-functions.cloudfunctions.net/hotCollections",
+    );
+    setNewItems(data);
+    setLoading(false);
+  }
 
-      setCollections(apiData);
-      setLoading(false);
-    }, 2000);
+  useEffect(() => {
+    fetchNewItems();
   }, []);
 
   const settings = {
@@ -117,7 +64,11 @@ const HotCollections = () => {
           }}
         ></div>
         <div
-          style={{ display: "flex", alignItems: "center", marginBottom: "10px" }}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            marginBottom: "10px",
+          }}
         >
           <div
             className="skeleton skeleton-circle"
@@ -215,7 +166,7 @@ const HotCollections = () => {
             <Slider {...settings}>
               {loading
                 ? [1, 2, 3, 4].map((index) => <SkeletonCard key={index} />)
-                : collections.map((collection, index) => (
+                : newItems.map((collection, index) => (
                     <div key={collection.id}>
                       <div
                         className="nft_coll"
@@ -223,15 +174,15 @@ const HotCollections = () => {
                         data-aos="zoom-in"
                         data-aos-delay={index * 100}
                       >
-                        <div className="nft_wrap">
-                          <Link to="/item-details">
-                            <img
-                              src={collection.nftImage}
-                              className="lazy img-fluid"
-                              alt={collection.title}
-                            />
-                          </Link>
-                        </div>
+<div className="nft_wrap">
+  <Link to={`/item-details/${collection.nftId}`}>
+    <img
+      src={collection.nftImage}
+      className="lazy img-fluid"
+      alt={collection.title}
+    />
+  </Link>
+</div>
                         <div className="nft_coll_pp">
                           <Link to={`/author/${collection.authorId}`}>
                             <img
